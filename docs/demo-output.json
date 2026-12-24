@@ -1,0 +1,28 @@
+{
+  "mode": "fictional research-method example",
+  "touch": {
+    "status": "observed_touch",
+    "start": 120,
+    "close": "101",
+    "preceding_gap": false
+  },
+  "reference_is_not_fill": true,
+  "race_after_touch": "favorable_first",
+  "excursions": {
+    "observed": 2,
+    "expected": 2,
+    "complete": true,
+    "favorable": "5",
+    "adverse": "1"
+  },
+  "delivery_reconciliation": {
+    "exported": 3,
+    "reported_success": 1,
+    "reported_timeout": 2,
+    "unique_persisted": 2,
+    "missing": [
+      "demo-c"
+    ],
+    "timeout_but_persisted": 1
+  }
+}

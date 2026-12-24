@@ -1,0 +1,23 @@
+digraph Architecture {
+ graph [bgcolor="#F7F8FA", pad=.23, nodesep=.4, ranksep=.5, fontname="DejaVu Sans", label="Pine v6 | two market-aware engines, shared research infrastructure", labelloc=t, fontsize=16, fontcolor="#223345"];
+ node [shape=box, style="rounded,filled", color="#52687B", fillcolor="#E0EAF2", fontname="DejaVu Sans", fontsize=11, margin=".15,.1"];
+ edge [color="#637789", fontname="DejaVu Sans", fontsize=9, arrowsize=.7];
+ data [label="TradingView OHLCV\nMulti-timeframe inputs"];
+ gold [label="Gold / FX v3.8\nSession-aware calendar + core"];
+ crypto [label="Crypto v2.0.1\nUTC calendar + core"];
+ profile [label="Crypto profile / drawing helper",fillcolor="#F2E9D8"];
+ risk [label="Shared risk + presentation library",fillcolor="#F2E9D8"];
+ chart [label="Chart overlays\nLevels, context, opportunity zone",fillcolor="#E4EDE4"];
+ alert [label="Opportunity / diagnostic alert"];
+ ledger [label="Webhook receiver + research ledger\nReconcile export against stored events"];
+ audit [label="Offline reaction audit\nContact, excursion, coverage",fillcolor="#E4EDE4"];
+ data -> gold; data -> crypto;
+ gold -> chart; crypto -> chart;
+ profile -> crypto [style=dashed];
+ risk -> gold [style=dashed]; risk -> crypto [style=dashed];
+ gold -> alert; crypto -> alert;
+ alert -> ledger -> audit;
+ {rank=same;risk;data;profile}
+ {rank=same;gold;crypto}
+ {rank=same;chart;alert}
+}

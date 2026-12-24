@@ -1,0 +1,24 @@
+digraph Qualification {
+ graph [bgcolor="#F7F8FA", pad=.23, nodesep=.37, ranksep=.5, fontname="DejaVu Sans", label="Qualification | from reference map to a conditional opportunity", labelloc=t, fontsize=16, fontcolor="#223345"];
+ node [shape=box, style="rounded,filled", color="#52687B", fillcolor="#E0EAF2", fontname="DejaVu Sans", fontsize=11, margin=".15,.1"];
+ edge [color="#637789", fontname="DejaVu Sans", fontsize=9, arrowsize=.7];
+ map [label="Reference map\nCalendar, profile, structure"];
+ context [label="Context\nHigher-TF trend, pressure, regime"];
+ history [label="Location history\nFreshness, role, encounters"];
+ area [label="Resolve candidate area\nLocal zone + broader envelope"];
+ gate [label="Qualify context + location\nIndependent supporting references",fillcolor="#E4EDE4"];
+ timing [label="Approach / retest\nRevalidation + encounter control"];
+ risk [label="Volatility readiness / risk gate",fillcolor="#F2E9D8"];
+ alert [label="Opportunity notification\nLocation, direction, context",fillcolor="#E4EDE4"];
+ quiet [label="No alert / suppressed\nRemain in research log if enabled",fillcolor="#F6E5E1"];
+ review [label="Trader assesses reaction\nNo automatic entry"];
+ map -> area; history -> area; context -> gate; area -> gate;
+ gate -> timing [label="eligible"];
+ gate -> quiet [label="no"];
+ timing -> risk; timing -> quiet [label="not actionable"];
+ risk -> alert [label="permit"]; risk -> quiet [label="hold"];
+ alert -> review;
+ {rank=same;map;history;context}
+ {rank=same;area;gate}
+ {rank=same;risk;quiet}
+}

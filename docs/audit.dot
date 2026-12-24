@@ -1,0 +1,21 @@
+digraph Audit {
+ graph [bgcolor="#F7F8FA", pad=.23, nodesep=.4, ranksep=.5, fontname="DejaVu Sans", label="Forward validation | evidence boundaries", labelloc=t, fontsize=16, fontcolor="#223345"];
+ node [shape=box, style="rounded,filled", color="#52687B", fillcolor="#E0EAF2", fontname="DejaVu Sans", fontsize=11, margin=".15,.1"];
+ edge [color="#637789", fontname="DejaVu Sans", fontsize=9, arrowsize=.7];
+ export [label="TradingView export\n34 current opportunities"];
+ ledger [label="Receiver ledger\n33 unique current matches"];
+ join [label="Reconcile using event IDs\nKeep missing event; exclude diagnostics",fillcolor="#E4EDE4"];
+ price [label="Historical closed candles\nCoverage and source checks"];
+ a [label="Notification-price baseline\nFully post-alert bars only"];
+ b [label="First observed zone contact\nTouch candle close baseline"];
+ unknown [label="No observed touch / gap\nReport uncertainty",fillcolor="#F6E5E1"];
+ measure [label="Excursions + symmetric race\nFixed elapsed window",fillcolor="#E4EDE4"];
+ limits [label="Research observations\nNot fills, P&L or trade win rate",fillcolor="#F2E9D8"];
+ export -> join; ledger -> join; join -> a; join -> b; price -> a; price -> b;
+ b -> unknown [label="if unresolved"];
+ a -> measure; b -> measure [label="if observed"];
+ measure -> limits; unknown -> limits;
+ {rank=same;export;ledger;price}
+ {rank=same;a;b}
+ {rank=same;measure;unknown}
+}

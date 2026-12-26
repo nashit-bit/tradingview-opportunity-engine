@@ -81,7 +81,7 @@ Tests validate the public model only. They do not validate private Pine code, ac
 - [Forward-observation report](docs/FORWARD_AUDIT.md)
 - [Python audit model](audit_demo.py) and [regression tests](tests/test_audit.py)
 - Editable diagram sources: [module architecture](docs/architecture.dot), [qualification](docs/qualification.dot), [audit lifecycle](docs/audit.dot)
-- [Interactive portfolio case study](https://tradesquire-labs.royal-seal-7570.chatgpt.site/tradingview/)
+- [Interactive portfolio case study](https://tradesquire.ai/tradingview/)
 
 Next research: validate profile calculations, investigate early/duplicate opportunities and adverse reactions, improve delivery reliability and compare a separate research fork with the frozen running baseline.
 
